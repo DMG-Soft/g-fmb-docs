@@ -50,7 +50,7 @@ G-FMB Converter, Oracle Forms 6i `.fmb` dosyalarını JSON formatına dönüşt�
 
 ## Katkıda Bulunma
 
-Hata bildirimleri ve öneriler için [Issues](https://github.com/maligkmn/g-fmb-docs/issues) bölümünü kullanabilirsiniz.
+Hata bildirimleri ve öneriler için [Issues](https://github.com/DMG-Soft/g-fmb-docs/issues) bölümünü kullanabilirsiniz.
 
 ## Lisans
 

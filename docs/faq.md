@@ -36,5 +36,5 @@ Ayarlar sayfasından hesap silme talebinde bulunabilir veya info@g-fmb.com adres
 ## Destek
 
 Ek sorularınız için:
-- **GitHub Issues:** [github.com/maligkmn/g-fmb-docs/issues](https://github.com/maligkmn/g-fmb-docs/issues)
+- **GitHub Issues:** [github.com/DMG-Soft/g-fmb-docs/issues](https://github.com/DMG-Soft/g-fmb-docs/issues)
 - **E-posta:** info@g-fmb.com
