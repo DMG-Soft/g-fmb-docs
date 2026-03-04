@@ -1,0 +1,102 @@
+{
+  "Module": {
+    "Name": "SAMPLE_MODULE",
+    "Title": "Sample Order Form",
+    "ConsoleWindow": "WINDOW1",
+    "Blocks": [
+      {
+        "Name": "ORDERS",
+        "QueryDataSourceType": "Table",
+        "QueryDataSourceName": "ORDERS",
+        "DMLDataTargetName": "ORDERS",
+        "Items": [
+          {
+            "Name": "ORDER_ID",
+            "ItemType": "Text Item",
+            "DataType": "Number",
+            "MaximumLength": 10,
+            "Required": true,
+            "CanvasName": "MAIN_CANVAS",
+            "XPosition": 20,
+            "YPosition": 40,
+            "Width": 100,
+            "Height": 20
+          },
+          {
+            "Name": "CUSTOMER_NAME",
+            "ItemType": "Text Item",
+            "DataType": "Char",
+            "MaximumLength": 100,
+            "CanvasName": "MAIN_CANVAS",
+            "XPosition": 20,
+            "YPosition": 70,
+            "Width": 250,
+            "Height": 20
+          },
+          {
+            "Name": "ORDER_DATE",
+            "ItemType": "Text Item",
+            "DataType": "Date",
+            "FormatMask": "DD/MM/YYYY",
+            "CanvasName": "MAIN_CANVAS",
+            "XPosition": 20,
+            "YPosition": 100,
+            "Width": 100,
+            "Height": 20
+          },
+          {
+            "Name": "TOTAL_AMOUNT",
+            "ItemType": "Text Item",
+            "DataType": "Number",
+            "MaximumLength": 12,
+            "FormatMask": "999,999.99",
+            "CanvasName": "MAIN_CANVAS",
+            "XPosition": 20,
+            "YPosition": 130,
+            "Width": 120,
+            "Height": 20
+          }
+        ],
+        "Triggers": [
+          {
+            "Name": "WHEN-VALIDATE-ITEM",
+            "TriggerText": "BEGIN\n  IF :ORDERS.TOTAL_AMOUNT < 0 THEN\n    MESSAGE('Total amount cannot be negative.');\n    RAISE FORM_TRIGGER_FAILURE;\n  END IF;\nEND;"
+          }
+        ]
+      }
+    ],
+    "Canvases": [
+      {
+        "Name": "MAIN_CANVAS",
+        "CanvasType": "Content",
+        "Width": 600,
+        "Height": 400
+      }
+    ],
+    "Windows": [
+      {
+        "Name": "WINDOW1",
+        "Title": "Sample Order Form",
+        "Width": 620,
+        "Height": 440,
+        "PrimaryCanvas": "MAIN_CANVAS"
+      }
+    ],
+    "Triggers": [
+      {
+        "Name": "ON-ERROR",
+        "TriggerText": "BEGIN\n  MESSAGE(DBMS_ERROR_TEXT);\nEND;"
+      }
+    ],
+    "Alerts": [
+      {
+        "Name": "DELETE_ALERT",
+        "Title": "Confirm Delete",
+        "Message": "Are you sure you want to delete this record?",
+        "AlertStyle": "Caution",
+        "Button1Label": "Yes",
+        "Button2Label": "No"
+      }
+    ]
+  }
+}
